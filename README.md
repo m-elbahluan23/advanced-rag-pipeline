@@ -8,10 +8,25 @@ The founder and CEO in the generated data is **Mohamed Elbahluan**.
 
 ---
 
+## Results
+
+Both pipelines were scored on 100 of the 150 test questions.
+
+| Metric | Simple RAG | Pro RAG |
+|---|---|---|
+| Retrieval MRR | 0.61 | **0.80** |
+| Retrieval nDCG | 0.63 | **0.79** |
+| Keyword coverage | 79% | **88%** |
+| Answer accuracy (LLM judge, 1–5) | 3.6 | **4.1** |
+
+LLM-based chunking, query rewriting, dual retrieval and LLM re-ranking together lift every retrieval metric and the judged answer accuracy.
+
+---
+
 ## Project structure
 
 ```
-insurellm-rag/
+advanced-rag-pipeline/
 ├── notebooks/
 │   ├── 01_build_synthetic_data.ipynb   # Knowledge base + evaluation tests
 │   └── 02_rag_implementations.ipynb    # Simple RAG, pro RAG, then a comparison
@@ -31,7 +46,7 @@ insurellm-rag/
 └── README.md
 ```
 
-Both pipelines live in the notebooks. There are no separate application modules. The retrieval, re-ranking, answering and scoring logic follows the course `week5` code (`implementation/`, `pro_implementation/`, `evaluation/eval.py`), written with LangChain instead of litellm.
+Both pipelines live in the notebooks. There are no separate application modules. The retrieval, re-ranking, answering and scoring logic is inspired by Ed Donner's LLM Engineering course and rebuilt with LangChain on a new Egyptian dataset.
 
 `knowledge-base/`, `evaluation/`, `vector_db/`, and `preprocessed_db/` are generated, so git ignores them. Run the notebooks to recreate them.
 
@@ -42,8 +57,8 @@ Both pipelines live in the notebooks. There are no separate application modules.
 ### 1. Install
 
 ```bash
-git clone git@github.com:MElbahluan23/insurellm-rag.git
-cd insurellm-rag
+git clone https://github.com/m-elbahluan23/advanced-rag-pipeline.git
+cd advanced-rag-pipeline
 uv sync
 ```
 
